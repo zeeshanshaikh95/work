@@ -174,12 +174,15 @@ a { color: inherit; text-decoration: none; }
 
 /* ---------- work cards ---------- */
 .work-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 18px;
 }
 
 .work-card {
+  flex: 0 1 calc(33.333% - 12px);
+  max-width: calc(33.333% - 12px);
   display: flex;
   flex-direction: column;
   border: 1px solid var(--line);
@@ -197,7 +200,7 @@ a { color: inherit; text-decoration: none; }
 
 .thumb { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #0d1322; }
 
-.thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
 
 .play {
   position: absolute;
@@ -224,10 +227,12 @@ a { color: inherit; text-decoration: none; }
 
 .card-date { font-size: 11.5px; color: var(--dim); white-space: nowrap; }
 
-.card-title { font-size: 16px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; }
+.card-title { font-size: 16px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em; min-height: 2.7em; }
 
 .card-cap {
   font-size: 13.5px;
+  line-height: 1.55;
+  min-height: 3.1em;
   color: var(--muted);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -243,6 +248,14 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: 0.06em;
   color: var(--dim);
   text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  .work-card { flex-basis: calc(50% - 9px); max-width: calc(50% - 9px); }
+}
+
+@media (max-width: 600px) {
+  .work-card { flex-basis: 100%; max-width: 100%; }
 }
 
 /* ---------- empty state ---------- */
